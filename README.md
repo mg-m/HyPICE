@@ -35,8 +35,8 @@ HyPICE/
 ├── Mutual_Gaze/
     ├── README.md
     ├── Classifier/
-        ├── mutual_gaze_classifier.ipynb
-        ├── train_classifier.py
+        ├── mutual_gaze_classifier_multi.pkl
+        ├── mutual_gaze_detection.ipynb
         └── figures/
             └── roc_curves.png
     └── Video_Synchronisation/
