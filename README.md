@@ -30,7 +30,7 @@ To improve the interpretability of neural synchrony in **naturalistic interactio
 HyPICE/
 ├── README.md
 ├── figures/
-│   └── pipeline_overview.png
+│   └── abstract.png
 │
 ├── Mutual_Gaze/
 │   ├── README.md
@@ -45,7 +45,7 @@ HyPICE/
 │       ├── Main.py
 │       ├── AudioExtraction.py
 │       ├── AudioSync.py
-│       ├── CutVideo.py
+│       └── CutVideo.py
 │
 └── Hyperscanning_Preprocessing/
     ├── README.md
