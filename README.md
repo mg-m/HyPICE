@@ -30,35 +30,33 @@ To improve the interpretability of neural synchrony in **naturalistic interactio
 HyPICE/
 ├── README.md
 ├── figures/
-│   └── abstract.png
-│
+    ├── workflow.png
+    └── abstract.png
 ├── Mutual_Gaze/
-│   ├── README.md
-│   ├── Classifier/
-│   │   ├── mutual_gaze_classifier.ipynb
-│   │   ├── train_classifier.py
-│   │   └── figures/
-│   │       └── roc_curves.png
-│   │
-│   └── Video_Synchronisation/
-│       ├── README.md
-│       ├── Main.py
-│       ├── AudioExtraction.py
-│       ├── AudioSync.py
-│       └── CutVideo.py
-│
+    ├── README.md
+    ├── Classifier/
+        ├── mutual_gaze_classifier.ipynb
+        ├── train_classifier.py
+        └── figures/
+            └── roc_curves.png
+    └── Video_Synchronisation/
+        ├── README.md
+        ├── Main.py
+        ├── AudioExtraction.py
+        ├── AudioSync.py
+        └── CutVideo.py
 └── Hyperscanning_Preprocessing/
     ├── README.md
     ├── preprocessing_pipeline.ipynb
     ├── run_preprocessing.py
     ├── config.yaml
     ├── data_demo/
-    │   ├── adult_raw.fif
-    │   └── infant_raw.fif
+        ├── adult_raw.fif
+        └── infant_raw.fif
     ├── outputs/
-    │   ├── cleaned_eeg/
-    │   ├── connectivity_metrics/
-    │   └── reports/
+        ├── cleaned_eeg/
+        ├── connectivity_metrics/
+        └── reports/
     └── utils/
         ├── io.py
         ├── preprocessing.py
