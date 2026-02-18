@@ -1,3 +1,6 @@
+[![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
+
 # Video Synchronisation Pipeline (Audio-Based)
 
 This repository provides a Python-based pipeline for synchronising two video files by analysing their audio tracks and generating a side-by-side composite video.
