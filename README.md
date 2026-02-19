@@ -33,8 +33,8 @@ HyPICE/
     ├── workflow.png
     └── abstract.png
 ├── Mutual_Gaze/
-    ├── README.md
     ├── Classifier/
+        ├── README.md
         ├── mutual_gaze_classifier_multi.pkl
         ├── mutual_gaze_detection.ipynb
         └── figures/
