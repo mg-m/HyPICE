@@ -49,17 +49,9 @@ HyPICE/
 └── Hyperscanning_Preprocessing/
     ├── README.md
     ├── preprocessing_pipeline.ipynb
-    ├── run_preprocessing.py
-    ├── config.yaml
     ├── data_demo/
         ├── adult_raw.fif
         └── infant_raw.fif
-    ├── outputs/
-        ├── cleaned_eeg/
-        ├── connectivity_metrics/
-        └── reports/
     └── utils/
-        ├── io.py
-        ├── preprocessing.py
-        └── connectivity.py
+        ├── requirements.txt
 
