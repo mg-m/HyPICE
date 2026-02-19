@@ -6,9 +6,9 @@ This repository provides a pipeline for detecting mutual gaze between two subjec
 
 ---
 
-# Overview
+## Overview
 
-# 1. Feature Extraction Process
+### 1. Feature Extraction Process
    
 The classifier was obtained by processing synchronised, side-by-side video frames to extract a series of spatial and temporal features.
 
@@ -39,7 +39,7 @@ Distance Metrics: Euclidean distances between gaze points and the opposite subje
 
 Temporal Dynamics: The system tracks gaze stability and "streaks" (consecutive frames of mutual gaze) using rolling buffers.
 
-# 2. The Classifier
+### 2. The Classifier
    
 The classifier uses a Random Forest architecture to translate raw gaze coordinates and success flags into a behavioural "Mutual Gaze" label.
 
