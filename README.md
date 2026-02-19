@@ -38,6 +38,7 @@ HyPICE/
         ├── mutual_gaze_classifier_multi.pkl
         ├── mutual_gaze_detection.ipynb
         └── figures/
+            ├── mutual_gaze_explainer.mp4
             └── roc_curves.png
     └── Video_Synchronisation/
         ├── README.md
