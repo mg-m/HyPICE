@@ -48,7 +48,12 @@ HyPICE/
         └── CutVideo.py
 └── Hyperscanning_Preprocessing/
     ├── README.md
-    ├── preprocessing_pipeline.ipynb
+    ├── step0.1_rename_files.ipynb
+    ├── step0.2_preprocessing.ipynb
+    ├── main_config.py
+    ├── step0.4_preprocessing.ipynb
+    ├── step0.5_data_analysis.ipynb
+    ├── apice/
     ├── data_demo/
         ├── adult_raw.fif
         └── infant_raw.fif
