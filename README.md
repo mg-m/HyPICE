@@ -52,6 +52,7 @@ HyPICE/
     ├── step0.2_preprocessing.ipynb
     ├── main_config.py
     ├── step0.4_preprocessing.ipynb
+    ├── frequency_band_detection.ipynb
     ├── step0.5_data_analysis.ipynb
     ├── apice/
     ├── data_demo/
