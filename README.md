@@ -53,5 +53,5 @@ HyPICE/
         ├── adult_raw.fif
         └── infant_raw.fif
     └── utils/
-        ├── requirements.txt
+        ├── requirements.yml
 
