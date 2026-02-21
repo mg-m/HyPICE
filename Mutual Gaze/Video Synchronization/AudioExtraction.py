@@ -6,33 +6,31 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Assume the project root is one level up from the Scripts directory
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 
+VIDEO_EXTS = {'.mp4', '.avi', '.mov', '.mkv', '.wmv'}
+
+
 def extraction(path):
     all_entries = os.listdir(path)
-    video_filenames = [f for f in all_entries if os.path.isfile(os.path.join(path, f))]
-    
-    # Audio extraction function
-    def extract_audio(video_path):
-        video_clip = VideoFileClip(video_path)
-        audio_clip = video_clip.audio
-        return audio_clip
-    
+    video_filenames = sorted(
+        f for f in all_entries
+        if os.path.isfile(os.path.join(path, f))
+        and os.path.splitext(f)[1].lower() in VIDEO_EXTS
+    )
+
     audio_files = []
     # Construct output directory path relative to the project root
     output_audio_dir = os.path.join(PROJECT_ROOT, "Audio")
-
-    os.makedirs(output_audio_dir, exist_ok=True) # Create dir if not exists, including parents
+    os.makedirs(output_audio_dir, exist_ok=True)
 
     for video_filename in video_filenames:
-        # Construct the full path to the video file
         full_video_path = os.path.join(path, video_filename)
-        audio_clip1 = extract_audio(full_video_path)
+        video_clip = VideoFileClip(full_video_path)
+        audio_clip = video_clip.audio
         base_name, _ = os.path.splitext(video_filename)
-        output_mp3_filename = base_name + '.mp3'
-        full_output_mp3_path = os.path.join(output_audio_dir, output_mp3_filename)
-        # Write the audio clip to the output path
-        audio_clip1.write_audiofile(full_output_mp3_path)
-        audio_files.append(full_output_mp3_path) # Append the full path
-
+        full_output_mp3_path = os.path.join(output_audio_dir, base_name + '.mp3')
+        audio_clip.write_audiofile(full_output_mp3_path)
+        video_clip.close()
+        audio_files.append(full_output_mp3_path)
 
     return audio_files, video_filenames
 
