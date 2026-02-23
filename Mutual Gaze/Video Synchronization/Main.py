@@ -1,11 +1,14 @@
+import os
+import sys
+
+from moviepy import VideoFileClip, clips_array
+
 from AudioExtraction import extraction
 from AudioSync import audio_offset
-from CutVideo import cut_video_segment 
-import os 
-from moviepy import VideoFileClip, clips_array, CompositeVideoClip
+from CutVideo import cut_video_segment
 
-# Configuration 
-video_input_dir = 'C:\\Users\\367540\\Desktop\\gaze_detection\\Video_sync\\Raw_Data_to_sync\\'
+# Configuration
+video_input_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), "Raw_Data_to_sync")
 # Get the directory of the current script
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Assume the project root is one level up from the Scripts directory
@@ -33,11 +36,10 @@ print(f"Offset : {median_offset:.2f} seconds")
 # Cut videos for synchronization and align the ends
 print("\n Cutting videos for synchronization and aligning the ends...")
 
-clip1_original = VideoFileClip(full_video_paths[0])
-clip2_original = VideoFileClip(full_video_paths[1])
-
-duration1 = clip1_original.duration
-duration2 = clip2_original.duration
+with VideoFileClip(full_video_paths[0]) as clip1_tmp:
+    duration1 = clip1_tmp.duration
+with VideoFileClip(full_video_paths[1]) as clip2_tmp:
+    duration2 = clip2_tmp.duration
 
 start_time_clip1 = 0.0
 start_time_clip2 = 0.0
@@ -102,20 +104,14 @@ if cut_clip2.h != target_height:
 final_clip = clips_array([[cut_clip1, cut_clip2]])
 print("The videos have been combined side by side.")
 
-output_combined_filepath = os.path.join(output_data_dir, 'synchronized_combined_video33.mp4')
+output_combined_filepath = os.path.join(output_data_dir, 'synchronized_combined_video.mp4')
 print(f"Writing the synchronized combined video to: {output_combined_filepath}")
 final_clip.write_videofile(output_combined_filepath, threads=16, codec="libx264", audio_codec="aac", preset='ultrafast')
 
 print("\nSynchronization and combination process completed successfully !")
 
 # Close all video clips to release resources
-clip1_original.close()
-clip2_original.close()
 cut_clip1.close()
 cut_clip2.close()
 final_clip.close()
-
-
-
-
 
