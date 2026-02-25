@@ -1,7 +1,8 @@
 # HyPICE – An Integrated Open-Source Pipeline for Developmental EEG Hyperscanning
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
+[![Made withJupyter](https://img.shields.io/badge/Made%20with-Jupyter-orange?style=for-the-badge&logo=Jupyter)](https://jupyter.org/try)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://GitHub.com/Naereen/StrapDown.js/graphs/commit-activity)
 
 HyPICE is an open-source, end-to-end pipeline for **adult–infant EEG hyperscanning** in naturalistic social interaction contexts.  
 It integrates **developmentally adaptive EEG preprocessing** with **inter-brain connectivity analysis** and **behavioural event detection**, providing a unified and reproducible workflow for studying neural synchronisation during early social interaction.
