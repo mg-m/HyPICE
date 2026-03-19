@@ -48,7 +48,7 @@ HyPICE/
         ├── AudioExtraction.py
         ├── AudioSync.py
         └── CutVideo.py
-└── Hyperscanning_Preprocessing/
+├── Hyperscanning_Preprocessing/
     ├── README.md
     ├── step0.1_rename_files.ipynb
     ├── step0.2_preprocessing.ipynb
@@ -62,4 +62,16 @@ HyPICE/
         └── infant_raw.fif
     └── utils/
         ├── environment.yml
+└── Multimodal Add-Ons/
+    ├── Cardiac Syncrhony/
+        └── ecg_analysis.ipynb
+    └── Semantic Alignment/
+        ├── README.md
+        ├── gutenberg.txt
+        ├── main.py
+        ├── prepare_transcripts.py
+        ├── config.py
+        ├── analysis.ipynb
+        └── calculate_alignment.py
+
 
