@@ -40,7 +40,8 @@ HyPICE/
         ├── mutual_gaze_detection.ipynb
         └── figures/
             ├── mutual_gaze_explainer.mp4
-            └── roc_curves.png
+            ├── roc_curve_lockbox.png
+            └── roc_curve_cross.png
     └── Video_Synchronisation/
         ├── README.md
         ├── Main.py
