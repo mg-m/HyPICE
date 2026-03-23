@@ -11,7 +11,17 @@ import numpy as np
 import scipy
 from scipy import spatial
 import spacy 
-nlp=spacy.load('fr_core_news_sm')
+
+# --- CORRECTION M13: Gestion du chargement de SpaCy ---
+try:
+    nlp = spacy.load('fr_core_news_sm')
+except (OSError, ImportError):
+    print("\n[ERREUR] Le modèle SpaCy 'fr_core_news_sm' est introuvable.")
+    print("Veuillez l'installer avec la commande suivante :")
+    print("python -m spacy download fr_core_news_sm\n")
+    nlp = None 
+# -----------------------------------------------------
+
 import nltk
 from nltk.tokenize import word_tokenize
 from nltk.stem import WordNetLemmatizer
@@ -358,6 +368,11 @@ def pos_to_wn(tag):
 
 
 def Lemmatize(token_list):
+    # --- CORRECTION: Vérification que nlp est bien chargé ---
+    if nlp is None:
+        # Fallback : on retourne les tokens originaux si le modèle manque
+        return token_list
+    
     lemmas = [token.lemma_ for token in nlp(' '.join(token_list))]
     return lemmas
 
