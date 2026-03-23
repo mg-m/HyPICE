@@ -8,7 +8,7 @@ from AudioSync import audio_offset
 from CutVideo import cut_video_segment
 
 # Configuration
-video_input_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), "Raw_Data_to_sync")
+video_input_dir = r"C:\Users\367540\Desktop\gaze_detection\Video_sync\Raw_Data_to_sync"
 # Get the directory of the current script
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Assume the project root is one level up from the Scripts directory
@@ -19,7 +19,7 @@ os.makedirs(output_data_dir, exist_ok=True)
 # Audio extraction
 print("Audio extraction from videos...")
 audio_files, video_filenames = extraction(video_input_dir)
-print(f"Audio : {audio_files}")
+print(f"Audio : {audio_files}") 
 print(f"Videos : {video_filenames}")
 
 if len(audio_files) < 2:
@@ -74,7 +74,7 @@ cut_clip2 = cut_video_segment(full_video_paths[1], start_time_clip2, end_time_cl
 
 if cut_clip1 is None or cut_clip2 is None:
     print("Error during video clip cutting. Synchronization cannot continue.")
-    exit()
+    sys.exit(1)
 
 # Save the individually synchronized clips before combining them
 print("\n Saving the individually synchronized clips...")
@@ -104,7 +104,7 @@ if cut_clip2.h != target_height:
 final_clip = clips_array([[cut_clip1, cut_clip2]])
 print("The videos have been combined side by side.")
 
-output_combined_filepath = os.path.join(output_data_dir, 'synchronized_combined_video.mp4')
+output_combined_filepath = os.path.join(output_data_dir, '003_AP_synchronized_combined_video.mp4')
 print(f"Writing the synchronized combined video to: {output_combined_filepath}")
 final_clip.write_videofile(output_combined_filepath, threads=16, codec="libx264", audio_codec="aac", preset='ultrafast')
 
