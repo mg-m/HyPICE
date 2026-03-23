@@ -203,7 +203,7 @@ def compute_z_score(raw):
     raw_data = raw._data.copy()
 
     # If 'BCT' (bad channel times) artifacts are marked in the data, replace their values with NaN.
-    if not hasattr(raw.artifacts, 'BCT'):
+    if hasattr(raw.artifacts, 'BCT'):
         raw_data = np.reshape(raw_data, (n_epochs, n_electrodes, n_samples))
         raw_data[raw.artifacts.BCT] = np.nan
         idx = np.tile(raw.artifacts.BT, (1, n_electrodes, 1))
@@ -788,7 +788,7 @@ class DefineBTBC:
                 if hasattr(raw.artifacts, 'BT'):
                     BT_old = raw.artifacts.BT.copy()
                 else:
-                    BT_old = np.full((n_epochs, 1, n_samples))
+                    BT_old = np.full((n_epochs, 1, n_samples), False)
             else:
                 BC_old = np.full((n_epochs, n_electrodes, 1), False)
                 BT_old = np.full((n_epochs, 1, n_samples), False)
